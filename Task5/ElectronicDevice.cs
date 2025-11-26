@@ -1,4 +1,6 @@
-﻿public abstract class ElectronicDevice
+﻿using System;
+
+public abstract class ElectronicDevice
 {
     private string brand;
     private double price;
@@ -6,18 +8,29 @@
     public string Brand
     {
         get => brand;
-        set { /* TODO: possible validation */ brand = value; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Brand cannot be empty.");
+            brand = value;
+        }
     }
 
     public double Price
     {
         get => price;
-        set { /* TODO: non-negative validation */ price = value; }
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("Price cannot be negative.");
+            price = value;
+        }
     }
 
     public ElectronicDevice(string brand, double price)
     {
-        // TODO: set fields/properties
+        Brand = brand;
+        Price = price;
     }
 
     public abstract void ShowInfo();

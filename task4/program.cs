@@ -1,6 +1,18 @@
-namespace task4;
+using System;
 
-public class program
+class Program
 {
-    
+    static void Main(string[] args)
+    {
+        VehicleAbstract car = new CarConcrete();
+        VehicleAbstract bike = new BikeConcrete();
+
+        car.Display();
+        car.StartEngine();
+        car.StopEngine();
+
+        bike.Display();
+        bike.StartEngine();
+        bike.StopEngine();
+    }
 }

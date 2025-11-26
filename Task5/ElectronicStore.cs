@@ -1,20 +1,41 @@
-// ElectronicsStore
+using System;
+using System.Collections.Generic;
+
 public class ElectronicsStore
 {
     private List<ElectronicDevice> devices = new List<ElectronicDevice>();
 
-    public void AddDevice(ElectronicDevice device) => devices.Add(device);
-    public void RemoveDevice(ElectronicDevice device) => devices.Remove(device);
+    public void AddDevice(ElectronicDevice device)
+    {
+        if (device == null)
+            throw new ArgumentNullException(nameof(device), "Device cannot be null.");
+        devices.Add(device);
+    }
+
+    public void RemoveDevice(ElectronicDevice device)
+    {
+        if (device == null)
+            throw new ArgumentNullException(nameof(device), "Device cannot be null.");
+        devices.Remove(device);
+    }
 
     public void ShowAllDeviceDetails()
     {
-        foreach (var d in devices)
+        foreach (var device in devices)
         {
-            d.ShowInfo();
-            // TODO: downcast to Laptop or Smartphone to call TurnOnBattery/EnableCamera
-            // Example pattern:
-            // if (d is Laptop l) l.TurnOnBattery();
-            // else if (d is Smartphone s) s.EnableCamera();
+            device.ShowInfo();
+
+            // Downcast to call device-specific methods
+            if (device is Laptop laptop)
+            {
+                laptop.TurnOnBattery();
+            }
+            else if (device is Smartphone smartphone)
+            {
+                smartphone.EnableCamera();
+            }
+
+            Console.WriteLine("--------------------------");
         }
     }
 }

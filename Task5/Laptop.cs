@@ -1,15 +1,21 @@
-// Laptop
+using System;
+
 public class Laptop : ElectronicDevice
 {
+    // Constructor
     public Laptop(string brand, double price) : base(brand, price) { }
 
+    // Device-specific method
     public void TurnOnBattery()
     {
         Console.WriteLine("Battery turned on (simulate)");
     }
 
+    // Override abstract method
     public override void ShowInfo()
     {
-        // TODO: show brand, price and mention it's a laptop
+        Console.WriteLine($"Laptop Brand: {Brand}");
+        Console.WriteLine($"Laptop Price: ${Price:F2}");
+        Console.WriteLine("Device Type: Laptop");
     }
 }

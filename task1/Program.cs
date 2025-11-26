@@ -17,25 +17,50 @@ public class BankAccount
         get { return balance; }
         private set
         {
-            // TODO: allow only positive values (> 0). If invalid, throw ArgumentException.
+            if (value < 0)
+            {
+                throw new ArgumentException("Balance cannot be negative.");
+            }
+            balance = value;
         }
     }
 
     // constructor: pass account number and initial balance
     public BankAccount(string accNo, double initialBalance)
     {
-        // TODO: set accountNumber, and set Balance via property (so validation applies)
+        if (string.IsNullOrWhiteSpace(accNo))
+        {
+            throw new ArgumentException("Account number cannot be empty.");
+        }
+
+        accountNumber = accNo;
+        Balance = initialBalance;  // use property to apply validation
     }
 
     // Deposit
     public void Deposit(double amount)
     {
-        // TODO: validate amount > 0, then increase balance
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Deposit amount must be greater than zero.");
+        }
+
+        Balance += amount;
     }
 
     // Withdraw
     public void Withdraw(double amount)
     {
-        // TODO: validate amount > 0 and amount <= balance, then decrease balance
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Withdrawal amount must be greater than zero.");
+        }
+
+        if (amount > Balance)
+        {
+            throw new InvalidOperationException("Insufficient balance.");
+        }
+
+        Balance -= amount;
     }
 }
